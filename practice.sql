@@ -82,3 +82,11 @@ INNER JOIN Grades ON Students.Id = Grades.StudentId;
 SELECT Students.Name, Grades.Score 
 FROM Students 
 LEFT JOIN Grades ON Students.Id = Grades.StudentId;
+
+SELECT * FROM Grades
+WHERE Score > (SELECT AVG(Score) FROM Grades);
+
+SELECT Students.Name, AVG(Grades.Score)
+FROM Students
+JOIN Grades ON Students.Id = Grades.StudentId
+GROUP BY Students.Id;
