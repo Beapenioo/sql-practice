@@ -72,3 +72,13 @@ SELECT MAX(Score) FROM Grades;
 SELECT CourseId, AVG(Score) FROM Grades GROUP BY CourseId;
 
 SELECT CourseId, AVG(Score) FROM Grades GROUP BY CourseId HAVING AVG(Score) > 70;
+
+INSERT INTO Students (Name, Email) VALUES ('Zeynep', 'zeynep@hotmail.com');
+
+SELECT Students.Name, Grades.Score
+FROM Students
+INNER JOIN Grades ON Students.Id = Grades.StudentId;
+
+SELECT Students.Name, Grades.Score 
+FROM Students 
+LEFT JOIN Grades ON Students.Id = Grades.StudentId;
