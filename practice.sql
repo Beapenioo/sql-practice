@@ -90,3 +90,21 @@ SELECT Students.Name, AVG(Grades.Score)
 FROM Students
 JOIN Grades ON Students.Id = Grades.StudentId
 GROUP BY Students.Id;
+
+SELECT Students.Name, AVG(Grades.Score)
+FROM Students
+JOIN Grades ON Students.Id = Grades.StudentId
+GROUP BY Students.Id
+HAVING AVG(Grades.Score) > 70;
+
+SELECT Students.Name, AVG(Grades.Score)
+FROM Students
+JOIN Grades ON Students.Id = Grades.StudentId
+GROUP BY Students.Id
+ORDER BY AVG(Grades.Score) DESC
+LIMIT 2;
+
+SELECT Students.Name
+FROM Students
+LEFT JOIN StudentCourses ON Students.Id = StudentCourses.StudentId
+WHERE StudentCourses.StudentId IS NULL;
