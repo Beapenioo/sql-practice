@@ -58,3 +58,17 @@ SELECT DISTINCT CourseId FROM Grades;
 UPDATE Students SET Email = 'ali.new@hotmail.com' WHERE Id=1;
 
 DELETE FROM Grades WHERE Score < 20;
+
+SELECT AVG(Score) FROM Grades;
+
+SELECT COUNT(*) FROM Grades;
+
+SELECT SUM(Score) FROM Grades;
+
+SELECT MIN(Score) FROM Grades;
+
+SELECT MAX(Score) FROM Grades;
+
+SELECT CourseId, AVG(Score) FROM Grades GROUP BY CourseId;
+
+SELECT CourseId, AVG(Score) FROM Grades GROUP BY CourseId HAVING AVG(Score) > 70;
